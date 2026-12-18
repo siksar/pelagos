@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pelagos · Okyanus Simülasyonu</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--a:#7de8d3;--line:#deffff24;--pad:clamp(16px,2.8vw,42px);font:14px 'Segoe UI',Arial,sans-serif;color:#f4fbff;background:#102739;font-variant-numeric:tabular-nums}body{margin:0;overflow:hidden;user-select:none}canvas,#hud,#shade{position:fixed;inset:0;width:100%;height:100%}canvas{touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#hud,#shade{pointer-events:none}#shade{background:linear-gradient(#00152570,transparent 26%,transparent 65%,#00101ea3)}#hud>*{position:absolute;pointer-events:auto}header{top:var(--pad);left:var(--pad);display:flex;align-items:center;gap:14px;text-shadow:0 1px 10px #05243770}header svg{width:49px;height:49px;filter:drop-shadow(0px 2px 5px #00263b40)}h1{font-weight:600;margin:0 0 4px;font-size:23px;letter-spacing:4px}small,.caps{font-size:10px;font-weight:600;letter-spacing:1.75px}header small{display:block;font-size:9px;letter-spacing:1.85px}button,select,input{font:inherit;color:inherit;cursor:pointer}button,select{border:none;background:none;display:flex;align-items:center;justify-content:center;padding:0}button{gap:8px;min-height:36px;transition:background .16s,color .16s;border-radius:10px}button:hover{background:#eeffff1c}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--a);outline-offset:3px}svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}button svg{pointer-events:none}.glass{background:#061e2fbd;border:1px solid #daffff35;box-shadow:0 6px 32px #00142329,inset 0 1px #faffff05;backdrop-filter:blur(22px) saturate(130%);-webkit-backdrop-filter:blur(22px) saturate(130%)}nav{top:var(--pad);right:var(--pad);display:flex;gap:9px}nav button,#show{height:42px;min-width:42px;border-radius:50%}#show{padding:0 17px;border-radius:24px;font-weight:600;font-size:13px;background:#092c41c7}#panel{top:calc(var(--pad) + 56px);right:var(--pad);width:286px;max-height:calc(100% - var(--pad)*2 - 56px);overflow:auto;border-radius:18px;scrollbar-width:thin;scrollbar-color:#aef3eb44 transparent;padding:18px 19px}#panel .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px;font-weight:600;font-size:16px}#panel .head button{min-height:28px;width:30px;margin:-5px -5px -5px 0;color:#ccdde2}.tabs{display:flex;gap:1px;border-bottom:1px solid var(--line);margin-bottom:18px}.tabs button{flex:1;color:#bfd2dd;font-size:13px;position:relative;border-radius:6px 6px 0 0}.tabs .active{color:var(--a);font-weight:bold}.tabs .active:after{position:absolute;content:'';bottom:-1px;left:0;right:0;background:var(--a);height:2px;border-radius:1px}label,.row{display:flex;align-items:center;justify-content:space-between;font-size:13px}output{font:12px 'DejaVu Sans Mono',monospace;color:var(--a)}input[type=range]{display:block;appearance:none;width:100%;margin:4px 0 10px;background:linear-gradient(90deg,var(--a) var(--v),#eeffff38 var(--v)) center/100% 3px no-repeat;height:18px}input::-webkit-slider-thumb{appearance:none;background:#eafffb;box-shadow:0 1px 5px #00162280;width:12px;height:12px;border-radius:50%}input::-moz-range-thumb{border:none;background:#eafffb;width:12px;height:12px;border-radius:50%}.field{margin-bottom:17px}.select{display:flex;align-items:center;position:relative}.select svg{position:absolute;right:10px;pointer-events:none;width:15px}select{appearance:none;background:#01182850;border:1px solid #d6ffff35;border-radius:9px;padding:10px 30px 10px 12px;width:100%;font-size:13px}option{background:#102937}#panel footer{border-top:1px solid var(--line);padding-top:13px;margin-top:11px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#c4d9df}#panel footer select{font-size:12px;padding:7px 26px 7px 9px}#fps{font:11px monospace;letter-spacing:.5px;color:#bdd7df}#data{left:var(--pad);bottom:calc(var(--pad) + 76px);text-shadow:0 2px 10px #00192d}.state{font-size:16px;display:flex;align-items:center;gap:11px;font-weight:500}.state b{font:600 11px monospace;letter-spacing:1.1px;border:1px solid #93fbe795;background:#082b36a8;text-shadow:none;color:#a7ffed;padding:5px 8px;border-radius:6px}.stats{display:flex;margin-top:19px}.stats div{padding:0 22px;border-left:1px solid #edffff48}.stats div:first-child{border:0;padding-left:0}.stats strong{font-weight:400;font-size:27px;letter-spacing:-.7px;margin-right:5px}.stats small{display:block;margin-bottom:5px;color:#def0f7;font-size:10px;letter-spacing:1.4px}.stats span{font-size:13px}#dock{display:flex;left:var(--pad);bottom:var(--pad);align-items:center;border-radius:30px;padding:6px;gap:3px}#dock button{border-radius:24px;width:38px;height:38px}#dock button:first-child{background:var(--a);color:#063341}#dock button:first-child:hover{background:#cffaf4}#dock #speed{width:53px;font-size:13px;font-weight:bold}i{display:block;height:19px;width:1px;background:var(--line);margin:0 4px}.minor{font-size:12px;color:#c1d9e6;line-height:1.55;margin:14px 0}.wide{font-size:13px;width:100%;border:1px solid var(--line)}#help,#err{inset:0;margin:auto;padding:23px 25px;width:min(370px,92vw);height:fit-content;max-height:90vh;overflow:auto;border-radius:18px;line-height:1.65;background:#071d2fef}#help .row{border-bottom:1px solid var(--line);padding:7px 0}#help b{color:var(--a)}#err{position:fixed;white-space:pre-wrap;user-select:text}#return{bottom:16px;right:16px;position:fixed;width:44px;border-radius:100%;height:44px;opacity:0}#return:hover{opacity:1}#rose{left:var(--pad);top:calc(var(--pad) + 72px);filter:drop-shadow(0 2px 4px #071f3f66);pointer-events:none}#rose svg{width:82px;height:82px;stroke-width:1}#rose text{font:600 10px Arial;fill:white;stroke:none}#angle{font:12px monospace;text-align:center;margin-top:1px;text-shadow:0 1px 4px #172c45}.switch{accent-color:var(--a);width:18px;height:18px}#clock{font:12px monospace;letter-spacing:.5px;display:flex;gap:8px;align-items:center;padding:0 9px}#clock svg{color:#ffe2aa;width:17px}[hidden]{display:none!important}
+@media(max-height:620px){#rose{display:none}#panel{padding:14px 16px}#data{bottom:calc(var(--pad) + 60px)}.stats{margin-top:10px}}
+@media(max-width:750px){header{gap:8px}h1{font-size:17px;letter-spacing:2px}header small{font-size:7px;letter-spacing:1.1px}header svg{width:35px}nav{gap:5px}nav button,#show{min-width:44px;height:44px}#show{padding:0}#show span,#snapshot,#rose{display:none}#panel{width:min(320px,100% - var(--pad)*2);background:#082234ee}#hud:has(#panel:not([hidden])) #data,#hud:has(#panel:not([hidden])) #dock{display:none}.stats div{padding:0 14px}.stats strong{font-size:22px}.stats small{font-size:9px}.state{font-size:14px}#dock button{width:40px;height:42px}#clock{padding:0 6px}#dock{gap:1px}#dock #speed{width:43px}input[type=range]{height:26px}input::-webkit-slider-thumb{width:16px;height:16px}}
+@media(max-width:360px){#clock,#clock+i{display:none}nav #helpBtn{display:none}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<canvas id="ocean" aria-label="Hareketli üç boyutlu okyanus. Kamerayı döndürmek için sürükleyin."></canvas>
+<div id="hud">
+<div id="shade" style="pointer-events:none"></div>
+<header><svg viewBox="0 0 54 54" stroke-width="3"><path d="M4 24C16 22 17 5 34 8C41 9 46 13 49 18M3 32C19 31 20 13 35 16C43 17 45 23 51 24M6 39C23 37 23 21 35 24C42 26 43 31 50 31M13 45C24 43 28 29 35 32C40 34 41 37 46 38M24 48Q33 37 39 44"/></svg><div><h1>PELAGOS</h1><small>OKYANUS SİMÜLASYONU</small></div></header>
+<div id="rose"><svg viewBox="-42 -42 84 84"><circle r="30" stroke="#ffffff80"/><g id="ticks"></g><g id="windArrow"><path fill="#a7ffea" stroke="none" d="M0 -25L6 8L0 4L-6 8Z"/><path fill="#ffffffaa" stroke="none" d="M0 8L4 11L0 20L-4 11Z"/></g></svg><div id="angle"></div></div>
+<nav><button class="glass" id="snapshot" title="PNG olarak kaydet"></button><button class="glass" id="helpBtn" title="Kısayollar ve bilgi"></button><button id="show" class="glass" title="Ayarları aç veya kapat"></button></nav>
+<section class="glass" id="panel"><div class="head">Simülasyon<button title="Ayarları kapat" id="close"></button></div>
+<div class="tabs"><button class="active">Deniz</button><button>Gökyüzü</button><button>Kamera</button></div>
+<div id="sea"><div class="select field"><select aria-label="Beaufort senaryosu" id="preset"></select></div></div>
+<div id="sky" hidden></div>
+<div id="cam" hidden><div class="select field"><select aria-label="Kamera modu" id="mode"><option>Yörünge</option><option>Serbest uçuş</option></select></div><p class="minor">Sürükleyerek bakışı, tekerlekle uzaklığı değiştir. Serbest uçuşta W A S D ile ilerle, Q / E ile alçal veya yüksel.</p><label style="margin-bottom:15px">Işıklı şamandıra<input class="switch" type="checkbox" id="buoy"></label><button class="wide" id="home">Kamerayı sıfırla</button></div>
+<footer><div class="select"><select aria-label="Kalite" id="quality"><option value="128">Düşük · 128²</option><option selected value="256">Orta · 256²</option><option value="512">Yüksek · 512²</option></select></div><span id="fps">— FPS</span></footer></section>
+<section id="data"><div class="state"><b id="bf"></b><span id="name"></span></div><div class="stats"><div><small>RÜZGÂR</small><strong id="u"></strong><span>m/s</span></div><div title="Belirgin dalga yüksekliği"><small>DALGA Hₛ</small><strong id="hs"></strong><span>m</span></div><div title="Tepe periyodu"><small>PERİYOT</small><strong id="tp"></strong><span>sn</span></div></div></section>
+<div class="glass" id="dock"><button id="pause" title="Duraklat"></button><button id="speed" title="Zaman ölçeği">1×</button><i></i><div id="clock"></div><i></i><button id="sound" title="Dalga sesini aç"></button><button id="hide" title="Arayüzü gizle (H)"></button></div>
+<div id="help" class="glass" hidden><div class="head" style="display:flex;align-items:center;justify-content:space-between"><strong>Pelagos · Kısayollar</strong><button id="dismiss" title="Kapat"></button></div><div class="row">Bakış / yakınlaşma<b>Sürükle / sıkıştır</b></div><div class="row">Uçuş / yükseklik<b>W A S D / Q E</b></div><div class="row">Oynat / duraklat<b>Boşluk</b></div><div class="row">Arayüz / kamera sıfırla<b>H / R</b></div><div class="row">Görüntüyü kaydet<b>P</b></div><p class="minor">Ok, rüzgârın esiş yönünü gösterir. Hₛ, spektrumdan hesaplanan belirgin dalga yüksekliğidir. Periyot, baskın dalganın iki tepesi arasındaki süredir.</p><small>JONSWAP · 3 KASKAT · GPU FFT</small></div></div>
+<button class="glass" id="return" title="Arayüzü göster" hidden></button><div role="alert" class="glass" id="err" hidden></div>
+<script>
+'use strict';
+const $=s=>document.getElementById(s),canvas=$('ocean'),PI=Math.PI,rad=PI/180,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),fmt=(n,d=1)=>n.toFixed(d).replace('.',','),svg=path=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
+const icons={snapshot:'M3 7H7L9 4H15L17 7H21V20H3ZM16 13A4 4 0 1 1 8 13A4 4 0 1 1 16 13Z',helpBtn:'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12 M9 9C9 4 17 6 15 10Q14 11.5 12 13V14M12 17V17.2',show:'M3 7H7M11 7H21M3 17H13M17 17H21M11 7A2 2 0 1 1 7 7A2 2 0 1 1 11 7M17 17A2 2 0 1 1 13 17A2 2 0 1 1 17 17',close:'M6 6L18 18M6 18L18 6',hide:'M4 9V4H9M15 4H20V9M20 15V20H15M4 15V20H9',return:'M9 4V9H4M15 4V9H20M15 20V15H20M4 15H9V20',pause:'M8 5H10V19H8ZM15 5H17V19H15Z',sound:'M3 9H7L12 5V19L7 15H3ZM16 10L21 15M16 15L21 10'};
+for(let k in icons)$(k).innerHTML=svg(icons[k]);$('dismiss').innerHTML=svg(icons.close);$('show').innerHTML+='<span>Ayarlar</span>';
+const names=['Sakin','Esinti','Hafif esinti','Tatlı rüzgâr','Orta rüzgâr','Sert rüzgâr','Kuvvetli rüzgâr','Fırtınamsı rüzgâr','Fırtına','Kuvvetli fırtına','Tam fırtına','Çok şiddetli fırtına','Kasırga'];
+const limits=[.3,1.6,3.4,5.5,8,10.8,13.9,17.2,20.8,24.5,28.5,32.7,Infinity],winds=[0,1.1,2.7,4.6,6.9,9.6,12.5,15.4,19,22.6,26.5,30.6,36];
+const s={wind:9.6,dir:145,fetch:130,chop:1.35,swell:1.1,sd:210,depth:160,foam:1,hour:17.6,cloud:38,fov:54};
+let dirty=true,redraw=true,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,scale=1,T=8.0,hs=1,tp=0,windPeak,alpha,bft,skyDirty=true;
+const timeStr=()=>String(Math.floor(s.hour)%24).padStart(2,'0')+':'+String(Math.round(s.hour%1*60)).padStart(2,'0');
+const sliders=[['wind','Rüzgâr hızı',0,40,.1,' m/s'],['dir','Rüzgâr yönü',0,360,1,'°'],['fetch','Rüzgâr mesafesi',1,700,1,' km'],['chop','Dalga sivriliği',0,2,.05,''],['swell','Soluğan yüksekliği',0,6,.1,' m'],['sd','Soluğan yönü',0,360,1,'°'],['depth','Su derinliği',3,500,1,' m'],['foam','Köpük yoğunluğu',0,2,.05,'×'],['hour','Günün saati',0,24,.05,''],['cloud','Bulut örtüsü',0,100,1,'%'],['fov','Görüş açısı',35,90,1,'°']];
+for(const [k,title,a,b,step,unit] of sliders){let x=document.createElement('div');x.innerHTML=`<label for="${k}">${title}<output id="${k}V"></output></label><input type="range" id="${k}" min="${a}" max="${b}" step="${step}">`;$(k==='fov'?'cam':['cloud','hour'].includes(k)?'sky':'sea').append(x);$(k).oninput=e=>{s[k]=+e.target.value;sync(k)}}
+$('sky').insertAdjacentHTML('beforeend','<div id="dayButtons" style="display:flex;gap:3px;margin-top:15px"></div>');['Şafak','Öğle','Akşam','Gece'].forEach((n,i)=>{let b=document.createElement('button');b.textContent=n;b.className='wide';b.onclick=()=>{s.hour=[6.25,12,17.75,22][i];sync('hour')};$('dayButtons').append(b)});
+names.forEach((n,i)=>$('preset').add(new Option(`Bft ${i}  ·  ${n}`,i)));
+document.querySelectorAll('.select').forEach(x=>x.insertAdjacentHTML('beforeend',svg('M6 9L12 15L18 9')));
+$('preset').onchange=()=>{let j=+$('preset').value;Object.assign(s,{wind:winds[j],swell:[.04,.1,.2,.4,.7,1.1,1.3,1.6,2.2,2.6,3.1,3.6,4][j],fetch:Math.min(420,30+j*j*4),chop:j<3?.9:1.35,cloud:[10,12,14,18,27,38,48,62,77,84,92,95,100][j],foam:1});sync()};
+function sync(key){for(const [k,,a,b,step,unit] of sliders){if(key&&key!==k)continue;$(k).value=s[k];$(k).style.setProperty('--v',(s[k]-a)*100/(b-a)+'%');$(k+'V').textContent=k==='hour'?timeStr():fmt(s[k],step===1?0:step===.1?1:2)+unit}
+bft=limits.findIndex(v=>s.wind<v);$('preset').selectedIndex=bft;$('bf').textContent='BFT '+bft;$('name').textContent=names[bft];$('u').textContent=fmt(s.wind);$('clock').innerHTML=svg(s.hour<6||s.hour>18?'M20 15A9 9 0 0 1 9 4A9 9 0 1 0 20 15Z':'M17 12A5 5 0 1 0 7 12A5 5 0 1 0 17 12M12 1V3M12 21V23M1 12H3M21 12H23M4 4L6 6M18 18L20 20M4 20L6 18M18 6L20 4')+timeStr();$('angle').textContent=s.dir+'°';
+if(!key||['wind','fetch','swell','depth','dir','sd','chop'].includes(key)){dirty=true;spectrumStats()}
+skyDirty=redraw=true;compass();}
+function spectrumStats(){const g=9.81,U=Math.max(.2,s.wind),X=Math.min(22000,g*s.fetch*1000/U**2);windPeak=22*g/U*Math.pow(X,-.33);alpha=.076*Math.pow(X,-.22);
+let energy=0,peak=0,wPeak=0;for(let i=0;i<800;i++){let w=.02+i*.035,wh=w*Math.sqrt(s.depth/g),tma=wh<=1?.5*wh**2:wh<2?1-.5*(2-wh)**2:1;
+let r=Math.exp(-.5*((w/windPeak-1)/(w<windPeak?.07:.09))**2),E=alpha*g*g/w**5*Math.exp(-1.25*(windPeak/w)**4)*3.3**r*tma*Math.min(1,s.wind**2/2)+s.swell**2/16/.150398*Math.exp(-.5*((w-.57)/.06)**2);
+energy+=E*.035;if(E>peak){peak=E;wPeak=w}}
+hs=4*Math.sqrt(energy);tp=peak?2*PI/wPeak:0;$('hs').textContent=fmt(hs,2);$('tp').textContent=fmt(tp)}
+let cam={};function reset(){cam={yaw:0,pitch:.145,x:0,z:0,y:4.3,d:29.65};$('mode').selectedIndex=0;s.fov=54;sync('fov')}
+function compass(){$('ticks').setAttribute('transform',`rotate(${-cam.yaw/rad})`);$('windArrow').setAttribute('transform',`rotate(${s.dir-cam.yaw/rad})`)}
+for(let j=0;j<36;j++)$('ticks').innerHTML+=`<path d="M0 -30V${j%3?-28:-25}" transform="rotate(${j*10})" stroke="#ffffffae"/>`;
+$('ticks').innerHTML+='<text text-anchor="middle" y="-32">K</text>';
+function togglePanel(open){$('panel').hidden=!open;$('show').setAttribute('aria-expanded',open);$('help').hidden=true}togglePanel(innerWidth>750&&innerHeight>550);
+$('show').onclick=()=>togglePanel($('panel').hidden);$('close').onclick=()=>togglePanel(false);$('helpBtn').onclick=()=>{if(innerWidth<=750)$('panel').hidden=true;$('help').hidden=!$('help').hidden};$('dismiss').onclick=()=>$('help').hidden=true;
+document.querySelectorAll('.tabs button').forEach((button,j,list)=>button.onclick=()=>{['sea','sky','cam'].forEach((k,i)=>{$(k).hidden=i!==j;list[i].classList.toggle('active',i===j)})});
+$('hide').onclick=$('return').onclick=()=>{$('return').hidden=$('hud').hidden;$('hud').hidden=!$('hud').hidden};
+$('buoy').onchange=()=>redraw=true;$('home').onclick=reset;$('speed').onclick=()=>{scale=scale===2?.25:scale*2;$('speed').textContent=fmt(scale,scale<1?(scale===.25?2:1):0)+'×'};
+function pauseUI(){$('pause').innerHTML=svg(paused?'M7 4L20 12L7 20Z':icons.pause);$('pause').title=paused?'Oynat':'Duraklat';if(paused)$('fps').textContent='DURAKLATILDI'}$('pause').onclick=()=>{paused=!paused;pauseUI();redraw=true};pauseUI();
+let audio,gain,filter; $('sound').onclick=async()=>{if(!audio){audio=new AudioContext();let b=audio.createBuffer(2,audio.sampleRate*5,audio.sampleRate);for(let j=0;j<2;j++){let a=b.getChannelData(j),y=0;for(let i=0;i<a.length;i++)a[i]=y=(y+.07*(Math.random()*2-1))*.98}let source=audio.createBufferSource();source.buffer=b;source.loop=true;filter=audio.createBiquadFilter();filter.type='lowpass';gain=audio.createGain();gain.gain.value=0;source.connect(filter).connect(gain).connect(audio.destination);source.start();await audio.resume()}else if(audio.state==='running')await audio.suspend();else await audio.resume();let on=audio.state==='running';$('sound').innerHTML=svg(on?'M3 9H7L12 5V19L7 15H3ZM16 8Q20 12 16 16M19 5Q26 12 19 19':icons.sound);$('sound').title=on?'Sesi kapat':'Dalga sesini aç'};
+const keys=new Set(),pts=new Map();function zoom(r){if($('mode').selectedIndex===0){let prev=cam.d;cam.d=clamp(prev*r,1.45,900);cam.y=clamp(cam.y*cam.d/prev,.32,440)}else{let t=(1-r)*Math.max(5,cam.y*1.5);cam.x+=Math.sin(cam.yaw)*t;cam.z+=Math.cos(cam.yaw)*t;cam.y=clamp(cam.y-t*Math.sin(cam.pitch),.32,440)}redraw=true}
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(clamp(e.deltaY,-140,140)*.0018))},{passive:false});
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pts.set(e.pointerId,e);document.activeElement.blur();$('help').hidden=true};
+canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=e=>pts.delete(e.pointerId);
+canvas.onpointermove=e=>{let last=pts.get(e.pointerId);if(!last)return;pts.set(e.pointerId,e);if(pts.size>1){let p=[...pts.values()].find(x=>x!==e);const dist=q=>Math.hypot(q.clientX-p.clientX,q.clientY-p.clientY);zoom((dist(last)+1)/(dist(e)+1));return}
+let a=cam.yaw,b=cam.pitch;cam.yaw-=(e.clientX-last.clientX)*.003;cam.pitch=clamp(cam.pitch-(e.clientY-last.clientY)*.0025,-1.37,1.51);
+if(!$('mode').selectedIndex){cam.pitch=clamp(cam.pitch,.012,1.51);cam.y=clamp(cam.d*Math.sin(cam.pitch),.32,440);cam.x+=cam.d*(Math.sin(a)*Math.cos(b)-Math.sin(cam.yaw)*Math.cos(cam.pitch));cam.z+=cam.d*(Math.cos(a)*Math.cos(b)-Math.cos(cam.yaw)*Math.cos(cam.pitch))}compass();redraw=true};
+$('mode').onchange=()=>{if(!$('mode').selectedIndex){cam.pitch=Math.max(.04,cam.pitch);cam.d=cam.y/Math.sin(cam.pitch)}redraw=true};
+onkeydown=e=>{if(e.altKey||e.metaKey||e.ctrlKey||e.target.tagName==='SELECT')return;if(e.code==='Escape'){$('help').hidden=true;togglePanel(false);if($('hud').hidden)$('return').click()}if(e.code==='Space'&&e.target.tagName==='BUTTON')return;if(e.code==='Space')e.preventDefault();if(e.repeat)return;const action={Space:'pause',KeyH:'hide',KeyR:'home',KeyP:'snapshot'}[e.code];if(action)$(action).click();keys.add(e.code)};onkeyup=e=>keys.delete(e.code);onblur=()=>keys.clear();
+function move(dt){const v=(a,b)=>Number(keys.has('Key'+a))-Number(keys.has('Key'+b)),x=v('D','A'),z=v('W','S'),y=v('E','Q');if(!x&&!z&&!y)return;$('mode').selectedIndex=1;let speed=dt*(keys.has('ShiftLeft')?32:6)*Math.max(1,cam.y*.13),a=cam.yaw;cam.x+=speed*(x*Math.cos(a)+z*Math.sin(a));cam.z+=speed*(z*Math.cos(a)-x*Math.sin(a));cam.y=clamp(cam.y+y*speed,.32,440);redraw=true}
+reset();sync();
+// k uzayında yönlü enerji yoğunluğu. h₀ ile eşlenik karşı bileşeni aynı texelde tut.
+const common=`#version 300 es
+precision highp float;precision highp int;precision highp sampler2D;
+const vec2 marker=vec2(4.2,26.);const float PI=3.141592653589793,TAU=2.*PI,G=9.81;
+float sat(float x){return clamp(x,0.,1.);}float sq(float x){return x*x;}
+vec2 unit(float a){return vec2(sin(a),cos(a));}
+`;
+const quad=`out vec2 uv;void main(){uv=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(uv*2.-1.,0.,1.);}`;
+const spectral=`uniform int n;uniform float L,depth;
+vec2 wave(ivec2 p){return vec2((p+n/2)%n-n/2)*(TAU/L);}
+float omega(float k){return sqrt(G*k*tanh(min(k*depth,9.)));}
+`;
+const initFS=spectral+`uniform float wp,alpha,wind,dir,swell,sd;uniform vec2 band;
+out vec4 initial;
+// PCG tarzı tam sayı karması; aynı dalga her çözünürlükte aynı fazı kullanır.
+uvec2 hash(uvec2 p){p=p*1664525u+1013904223u;p.x+=p.y*1664525u;p.y+=p.x*1664525u;p^=p>>16u;p.x+=p.y*1664525u;p.y+=p.x*1664525u;return p;}
+vec2 h0(vec2 K,float k,float w,float density,float sea,float swellE){
+ vec2 d=K/k;float a=sat(.5+.5*dot(d,unit(dir))),b=sat(.5+.5*dot(d,unit(sd)));
+ float spread=mix(.42441318*a*a,.808384*pow(a,8.),1.-smoothstep(1.,2.7,w/wp));
+ float E=sea*spread+swellE*pow(b,32.)*1.602;
+ vec2 r=(vec2(hash(uvec2(ivec2(round(K*L/TAU)))+uint(L)*307u))+.5)/4294967296.;
+ return sqrt(-.5*log(max(r.x,1.e-8))*E*density)*unit(TAU*r.y);
+}
+void main(){ivec2 p=ivec2(gl_FragCoord.xy);vec2 K=wave(p);float k=length(K);initial=vec4(0);
+ if(k<.00001||k<band.x||k>=band.y||k>PI*float(n)*.91/L)return;
+ float w=omega(k),th=tanh(min(k*depth,9.)),dw=G*(th+k*depth*(1.-th*th))/(2.*w);
+ float density=dw/k*sq(TAU/L),sigma=w<wp?.07:.09;
+ float r=exp(-.5*sq((w/wp-1.)/sigma)),wh=w*sqrt(depth/G);
+ float tma=wh<1.?.5*sq(wh):1.-.5*sq(max(0.,2.-wh));
+ float sea=alpha*G*G/pow(w,5.)*exp(-1.25*pow(wp/w,4.))*pow(3.3,r)*tma*min(1.,wind*wind*.5);
+ float swellE=sq(swell*.25)/.150398*exp(-.5*sq((w-.57)/.06));
+ initial=vec4(h0(K,k,w,density,sea,swellE),h0(-K,k,w,density,sea,swellE));}`;
+const evolveFS=spectral+`uniform sampler2D src;uniform float t,chop;out vec4 modes;
+vec2 mul(vec2 a,vec2 b){return vec2(a.x*b.x-a.y*b.y,a.x*b.y+a.y*b.x);}
+void main(){ivec2 p=ivec2(gl_FragCoord.xy);vec2 K=wave(p);float k=length(K);vec4 a=texelFetch(src,p,0);float ph=omega(k)*t;vec2 e=vec2(cos(ph),-sin(ph));
+ vec2 h=mul(a.xy,e)+mul(a.zw,e)*vec2(1,-1);vec2 d=chop*K/max(k,.00001);
+ // İki kompleks IFFT içinde üç gerçel alan: h+iDx, Dz.
+ modes=vec4(h-h*d.x,vec2(-h.y,h.x)*d.y);}`;
+const fftFS=`uniform sampler2D src;uniform int n,m,axis;out vec4 result;
+void main(){ivec2 p=ivec2(gl_FragCoord.xy);int j=p[axis],stride=m/2;
+ p[axis]=(j/m)*stride+j%stride;vec4 a=texelFetch(src,p,0);p[axis]+=n/2;vec4 b=texelFetch(src,p,0);
+ float phi=TAU*float(j%m)/float(m);result=a+b*cos(phi)+b.yxwz*vec4(-1,1,-1,1)*sin(phi);}`;
+const normalFS=`uniform sampler2D src,prev;uniform int n;uniform float L,dt,wind;layout(location=0)out vec4 D;layout(location=1)out vec4 M;
+vec3 pos(ivec2 p){return texelFetch(src,(p+n)%n,0).yxz;}
+void main(){ivec2 p=ivec2(gl_FragCoord.xy);ivec2 a=ivec2(1,0),b=a.yx;float ds=.5*float(n)/L;
+ vec3 dx=(pos(p+a)-pos(p-a))*ds+vec3(1,0,0),dz=(pos(p+b)-pos(p-b))*ds+vec3(0,0,1);
+ vec3 nor=cross(dz,dx);float J=nor.y;vec2 slope=clamp(nor.xz/max(.36,J),-1.7,1.7);
+ float old=texelFetch(prev,p,0).z;
+ float breaker=smoothstep(4.,25.,wind);
+ float limit=mix(.757,.89,breaker)+(L>500.?.021:(L<20.?-.08:0.));
+ float fresh=(1.-smoothstep(limit-.14,limit,J))*smoothstep(2.,10.,wind);
+ float foam=max(fresh,old*exp(-dt*(L<20.?3.2:1.25)));
+ D=vec4(pos(p),J);M=vec4(slope,foam,dot(slope,slope));}`;
+// Gökyüzü ve yansıma ortak bir yarımküre ışıma haritasından örneklenir.
+const lighting=`uniform vec3 sun,moon,beam;uniform float day,cloud,t,wind,dir;uniform sampler2D noiseTex;
+float noise(vec2 p){return textureLod(noiseTex,p/256.,0.).x;}
+float grain(vec2 p){return fract(52.982*fract(dot(p,vec2(.06711056,.00583715))))-.5;}
+vec3 tonemap(vec3 x){x=max(x,vec3(0));vec3 f=(x*(2.51*x+.03))/(x*(2.43*x+.59)+.14);return pow(clamp(f,0.,1.),vec3(.454545))+grain(gl_FragCoord.xy)/255.;}
+`;
+const atmosphereFS=lighting+`in vec2 uv;out vec4 radiance;
+float fbm(vec2 p){float f=0.,amp=.52;for(int i=0;i<6;i++){f+=amp*noise(p);p=mat2(1.64,1.23,-1.23,1.64)*p+33.24;amp*=.5;}return f;}
+float clouds(vec2 p){vec2 warp=vec2(noise(p*.85),noise(p*.79+55.));return fbm(p+warp*.83)+.09*noise(p*.25);}
+void main(){float el=uv.y*PI*.5;vec2 az=unit((uv.x-.5)*TAU);vec3 ray=vec3(az.x*cos(el),sin(el),az.y*cos(el));
+ float mu=dot(ray,sun),ml=dot(ray,moon),y=ray.y;
+ // Kasten tipi hava kütlesi ve Beer–Lambert sönümü; tek saçılma yaklaşımı.
+ float mass=1./(y+.15*pow(3.885+el*57.296,-1.253));
+ vec3 br=vec3(.044,.097,.204),bm=vec3(.025+cloud*.021);vec3 ext=exp(-(br+bm)*mass);
+ float rayP=.75*(1.+mu*mu),g=.79,mieP=(1.-g*g)/pow(1.+g*g-2.*g*mu,1.5);
+ vec3 scattering=(rayP*br+mieP*bm*.21)/(br+bm)*(1.-ext);
+ float warmth=1.-smoothstep(-.02,.31,sun.y);
+ vec3 tint=mix(vec3(.69,.95,1.18),vec3(1.65,.49,.11),warmth*exp(-y*3.));
+ vec3 sky=scattering*tint*vec3(.87,1.06,1.42)*(.42+.68*smoothstep(-.1,.65,sun.y));
+ float twilight=exp(-abs(sun.y+.049)*14.);
+ sky=mix(sky,vec3(1.,.36,.12)*(.24+pow(max(0.,mu),4.))+.1*sky,twilight*exp(-y*6.));
+ sky+=vec3(1.,.44,.16)*warmth*pow(max(mu,0.),12.)*exp(-y*5.)*.68;
+ vec3 night=vec3(.002,.006,.018)+vec3(.009,.018,.037)*exp(-y*6.)+vec3(.06,.11,.18)*(.024/(1.009-ml));
+ float dusk=1.-smoothstep(.0,.235,sun.y);
+ sky*=mix(vec3(1.),vec3(1.23,.55,.34),dusk*exp(-y*1.8));
+ sky+=vec3(1.,.17,.02)*dusk*pow(max(mu,0.),10.)*.39;
+ sky=mix(night,sky,day);
+ float cover=0.;if(cloud>.001){vec2 p=(ray.xz/(y+.035))*vec2(.86,1.25)-unit(dir)*t*(.004+.0007*wind)+vec2(23.41,14.2);
+ float d=clouds(p);float cut=.77-.49*cloud;
+ float thickness=smoothstep(cut-.095,cut+.145,d);
+ float forward=clouds(p+sun.xz*.23);float edge=sat((d-forward)*3.+.52);
+ float glow=pow(max(0.,mu),10.);float shadow=sat(.39+edge*.86-thickness*.68);
+ vec3 base=mix(vec3(.13,.19,.27),vec3(.76,.89,1.02),shadow)*(1.-.73*cloud*cloud);
+ base*=mix(vec3(.71,.23,.20),vec3(1.),smoothstep(.0,.35,sun.y));
+ vec3 lit=base+(beam*.44+vec3(.42,.12,.05)*warmth)*(.14+shadow*shadow*1.32+glow*1.65)*(1.-cloud*.75);
+ lit=mix(night*(.35+shadow*.52),lit,day);
+ lit=mix(lit,sky,.55*exp(-y*8.));
+ cover=smoothstep(.005,.11,y)*thickness*min(1.,cloud*5.);sky=mix(sky,lit,cover*.96);}
+ sky=mix(sky,vec3(dot(sky,vec3(.21,.72,.07)))*vec3(.6,.74,.86),cloud*cloud*.75);
+ sky*=1.-cloud*cloud*.64;radiance=vec4(sky,1.-cover);}`;
+const camera=`uniform vec3 forward,right,up,eye;uniform vec2 lens;uniform sampler2D env;
+vec4 atmosphere(vec3 d,float lod){float x=.5+atan(d.x,d.z)/TAU;float y=asin(clamp(d.y,0.,1.))*2./PI;return textureLod(env,vec2(x,clamp(y,.003,.993)),lod);}
+vec4 project(vec3 v){float w=dot(forward,v);return vec4(dot(right,v)/lens.x,dot(up,v)/lens.y,w*1.000001-.09,w);}`;
+const skyFS=camera+lighting+`in vec2 uv;out vec4 color;
+float stars(vec2 p){vec2 id=floor(p);float h=fract(sin(dot(id,vec2(17.37,21.42)))*1871.98);float l=length(fract(p)-.5);return step(.991,h)*exp(-l*l*32.)*(.2+fract(h*1447.));}
+void main(){vec2 a=(uv*2.-1.)*lens;vec3 v=normalize(forward+a.x*right+a.y*up);vec4 e=atmosphere(v,0.);vec3 c=e.rgb;
+ float d=distance(v,sun),m=distance(v,moon);
+ c+=beam*(.24+.76*e.a)*((1.-smoothstep(.009,.011,d))*14.+.007/(.008+d*d*13.)+.17*exp(-d*13.));
+ if(day<1.){float star=stars(v.xz/(v.y+.85)*460.);c+=e.a*(1.-day)*(vec3(.85,.94,1.)*((1.-smoothstep(.013,.014,m))*(1.65+noise(v.xz*220.)*.7)+star*smoothstep(.03,.3,v.y)));}
+ color=vec4(tonemap(c),1.);}`;
+const displacement=`uniform sampler2D d0,d1,d2;uniform float n,H;const vec3 lengths=vec3(1024.,104.,11.5);
+vec3 offset(vec2 p,float r){vec2 halfCell=vec2(.5/n);
+ vec3 a=textureLod(d0,p/lengths.x+halfCell,0.).xyz;
+ vec3 b=textureLod(d1,p/lengths.y+halfCell,0.).xyz;
+ vec3 c=textureLod(d2,p/lengths.z+halfCell,0.).xyz;
+ return a*(1.-smoothstep(1500.,6200.,r))+b*(1.-smoothstep(160.,570.,r))+c*(1.-smoothstep(10.,56.,r));}
+vec3 observer(){float f=1.-smoothstep(.3,H*.9+.75,eye.y);if(f<.001)return eye;
+ vec3 a=offset(eye.xz,0.);return eye+vec3(a.x*f,max(a.y*f,a.y+.32-eye.y),a.z*f);}`;
+const seaVS=camera+displacement+`layout(location=0)in vec2 grid;out vec3 rel;out vec2 coord;out float height;
+void main(){float r=.06*(exp(grid.y*12.36)-1.);vec2 axis=normalize(forward.xz);
+ float theta=grid.x*(1.46+1.68159265*pow(abs(grid.x),6.));
+ coord=eye.xz+r*(axis*cos(theta)+right.xz*sin(theta));
+ vec3 p=vec3(coord.x,0.,coord.y)+offset(coord,r);height=p.y;rel=p-observer();gl_Position=project(rel);}`;
+const seaFS=camera+lighting+`in vec3 rel;in vec2 coord;in float height;out vec4 color;
+uniform sampler2D m0,m1,m2;uniform float H,foam,depth,n,showBuoy;
+float fresnel(float c){return .02037+.97963*pow(1.-sat(c),5.);}
+float ggx(vec3 N,vec3 V,vec3 L,float alpha){vec3 h=normalize(L+V);float nh=sat(dot(N,h)),nl=sat(dot(N,L)),nv=max(.02,dot(N,V));
+ float D=sq(alpha)/(PI*sq(nh*nh*(sq(alpha)-1.)+1.));float k=alpha*.5;
+ return D*fresnel(dot(h,V))*.25*nl/((nl*(1.-k)+k)*(nv*(1.-k)+k));}
+void main(){float r=length(rel);vec3 v=-rel/r;vec2 hc=vec2(.5/n);
+ vec4 a=texture(m0,coord/1024.+hc),b=texture(m1,coord/104.+hc),c=texture(m2,coord/11.5+hc);
+ vec2 slope=a.xy+b.xy+c.xy;
+ float variance=max(0.,a.w+b.w+c.w-dot(a.xy,a.xy)-dot(b.xy,b.xy)-dot(c.xy,c.xy));
+ // Çözülemeyen dalga eğiminin ikinci momenti GGX dağılımını genişletir.
+ float rough=clamp(.009+wind*.0017+sqrt(variance)*.52,.012,.36);
+ vec3 N=normalize(vec3(slope.x,1.,slope.y));float nv=dot(N,v);
+ N=normalize(N+v*max(0.,.035-nv));nv=sat(dot(N,v));vec3 refl=reflect(-v,N);
+ refl.y=abs(refl.y)*.88+.019;refl=normalize(refl);float f=fresnel(nv)*(1.-rough*1.35)*.88;
+ vec3 sky=atmosphere(refl,rough*8.).rgb;
+ float waterLight=(.48+.52*sat(dot(N,sun)))*(1.-.75*cloud*cloud)*(.16+.84*day);
+ float crest=smoothstep(-.32,.62,height/max(.15,H));
+ float back=pow(sat(dot(-v,sun)),4.);float translucency=crest*(.28+back*1.8)*(.8+sat(-dot(N,sun)));
+ vec3 ocean=mix(vec3(.001,.037,.061),vec3(.014,.275,.256),exp(-depth*.068));
+ vec3 scatter=(ocean*(.4+crest)+vec3(.001,.158,.14)*translucency)*waterLight;
+ vec3 col=mix(scatter,sky,f);
+ float vis=1.-smoothstep(.3,.78,cloud);
+ float spec=ggx(N,v,sun,rough);col+=beam*(spec*.83+ggx(N,v,sun,rough*2.5)*.23)*vis;
+ if(day<1.)col+=vec3(.05,.085,.15)*ggx(N,v,moon,rough)*(1.-day)*vis;
+ if(showBuoy>.5){vec2 delta=marker-coord;float dist=length(delta);
+ float along=dot(delta,refl.xz)/max(.0001,dot(refl.xz,refl.xz));float miss=length(delta-along*refl.xz);float h=along*refl.y;
+ float hit=(1.-smoothstep(.38,.94,miss+.17*h))*smoothstep(0.,.24,along)*(1.-smoothstep(1.9,2.55,h));
+ col=mix(col,vec3(.5,.045,.006)*(.15+.85*day),hit*.63);col*=.41+.59*smoothstep(.38,1.63,dist);}
+ // Köpük dokusunu parçacık koordinatlarında tut; tanecikler yüzeye yapışır.
+ float mass=a.z*.52+b.z*.74+c.z*.47;
+ vec2 p=coord+vec2(noise(coord*1.9),noise(coord*2.4+59.))*.38;
+ float lace=texture(noiseTex,p*.046).x*.47+texture(noiseTex,p*.148).x*.36+texture(noiseTex,p*.46).x*.17;
+ lace+=.38*(noise(p*1.4)-.5)+.34*(noise(p*.7)-.5);
+ float bubbles=smoothstep(.46,.86,lace+mass*.41-.12);
+ float white=sat((mass*.23+bubbles*sqrt(mass)*1.23)*foam);
+ vec3 froth=mix(vec3(.028,.049,.085),vec3(.5,.72,.85)*(1.-.67*cloud*cloud)+.53*beam*sat(dot(N,sun)),day);
+ col=mix(col,froth*(.75+.5*lace),white);
+ vec3 horizon=atmosphere(vec3(-v.x,.016,-v.z),1.4).rgb;
+ float haze=.00032+.0019*pow(cloud,4.)+.0008*smoothstep(14.,40.,wind);
+ col=mix(col,horizon,1.-exp(-r*haze));
+ color=vec4(tonemap(col),1.);}`;
+// Şamandıra: dört komşu örnekten kaldırma düzlemi, GPU üzerinde yalpa ve baş-kıç vurma.
+const buoyVS=camera+displacement+`layout(location=0)in vec3 local;layout(location=1)in vec3 normal;layout(location=2)in float paint;
+out vec3 N,V;flat out int id;
+void main(){vec2 o=marker;vec2 delta=vec2(.72,0.);
+ vec3 e=offset(o+delta,0.),w=offset(o-delta,0.),f=offset(o+delta.yx,0.),b=offset(o-delta.yx,0.);
+ vec3 lift=(e+w+f+b)*.25;
+ vec3 Y=normalize(vec3(w.y-e.y,1.85,b.y-f.y)),X=normalize(cross(Y,vec3(0,0,1))),Z=cross(X,Y);
+ mat3 basis=mat3(X,Y,Z);N=basis*normal;V=observer()-(vec3(o.x,0.,o.y)+lift+basis*local);id=int(paint);gl_Position=project(-V);}`;
+const buoyFS=camera+lighting+`in vec3 N,V;flat in int id;out vec4 color;
+void main(){vec3 nrm=normalize(N),v=normalize(V);float l=sat(dot(nrm,sun));
+ vec3 albedo=id==0?vec3(.94,.078,.006):id==1?vec3(.025,.032,.042):id==2?vec3(.91,.9,.76):vec3(1.,.38,.015);
+ vec3 c=albedo*((.35+.16*nrm.y)*vec3(.78,.94,1.2)*(.12+.88*day)*(1.-.52*cloud)+l*beam*.65);
+ c+=pow(sat(dot(nrm,normalize(sun+v))),62.)*beam*.33;if(id==3)c+=albedo*(.19+8.*pow(max(0.,cos(t*2.2)),20.));
+ c=mix(c,atmosphere(-v,1.).rgb,1.-exp(-length(V)*.001));color=vec4(tonemap(c),1.);}`;
+let buoyMesh;
+function buoyGeometry(){let verts=[];
+ function ring(x,z,y,r,h,R,id,num=36){let ny=r-R,nx=h-y,inv=1/Math.hypot(ny,nx);function point(a,y,r){let c=Math.cos(a),s=Math.sin(a);verts.push(x+c*r,y,z+s*r,c*nx*inv,ny*inv,s*nx*inv,id)}
+ for(let j=0;j<num;j++){let a=j*2*PI/num,b=(j+1)*2*PI/num;point(a,y,r);point(b,y,r);point(a,h,R);point(b,y,r);point(a,h,R);point(b,h,R)}}
+ let y=-.78,r=.33;for(let [h,R,id] of [[-.22,.79,1],[.16,.8,0],[.18,.85,1],[.27,.85,1],[.28,.8,1],[.47,.72,0],[.49,.66,0],[.5,.34,0],[.68,.31,1],[.73,.36,0],[1.12,.28,0],[1.36,.236,2],[1.84,.155,0],[1.85,.25,1],[1.95,.25,1],[1.97,.16,0],[2.21,.14,3],[2.24,.18,1],[2.29,.17,0],[2.32,.02,0],[2.76,.012,1]]){ring(0,0,y,r,h,R,id);y=h;r=R}
+ for(let i=0;i<8;i++){let a=i*PI/4;ring(Math.sin(a)*.61,Math.cos(a)*.61,.5,.018,1.01,.018,0,8)}ring(0,0,.98,.63,1.024,.63,0);ring(0,0,1.024,.63,1.024,.59,0);
+ let vao=gl.createVertexArray();gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW);for(let i=0;i<3;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,i===2?1:3,gl.FLOAT,false,28,12*i)}gl.bindVertexArray(null);return {vao,count:verts.length/7}}
+let gl,programs,gridMesh,bands,texNoise,envMap,N,fftPair,active,unitIndex=0,save=false,lost=false,raf=0,prevFrame=0,lastFPS=0,count=0,lastSky=-1;
+function fail(text){$('err').hidden=false;$('err').textContent=text}
+function program(v,f){let id=gl.createProgram();for(let [type,src] of [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){let sh=gl.createShader(type);gl.shaderSource(sh,common+src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error('Gölgelendirici: '+gl.getShaderInfoLog(sh));gl.attachShader(id,sh);gl.deleteShader(sh)}gl.linkProgram(id);if(!gl.getProgramParameter(id,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(id));let loc={};for(let i=0;i<gl.getProgramParameter(id,gl.ACTIVE_UNIFORMS);i++){let u=gl.getActiveUniform(id,i);loc[u.name]={at:gl.getUniformLocation(id,u.name),type:u.type}}return {id,loc}}
+function use(p,values){active=p;gl.useProgram(p.id);unitIndex=0;set(values)}
+function set(values){for(let k in values){let u=active.loc[k];if(!u)continue;let v=values[k],l=u.at;switch(u.type){case gl.SAMPLER_2D:gl.activeTexture(gl.TEXTURE0+unitIndex);gl.bindTexture(gl.TEXTURE_2D,v);gl.uniform1i(l,unitIndex++);break;case gl.INT:gl.uniform1i(l,v);break;case gl.FLOAT_VEC2:gl.uniform2fv(l,v);break;case gl.FLOAT_VEC3:gl.uniform3fv(l,v);break;default:gl.uniform1f(l,v)}}}
+function texture(size,type,filter=gl.NEAREST,height=size){let tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);const levels=filter===gl.LINEAR_MIPMAP_LINEAR?1+Math.floor(Math.log2(Math.max(size,height))):1;
+gl.texStorage2D(gl.TEXTURE_2D,levels,type,size,height);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,filter);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,filter===gl.NEAREST?gl.NEAREST:gl.LINEAR);if(size!==height)gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return tex}
+function target(...textures){let f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);const slots=textures.map((t,i)=>{gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0+i,gl.TEXTURE_2D,t,0);return gl.COLOR_ATTACHMENT0+i});gl.drawBuffers(slots);if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Kayan noktalı renk tamponu oluşturulamadı.');return {tex:textures[0],f}}
+function draw(out){gl.bindFramebuffer(gl.FRAMEBUFFER,out?out.f:null);gl.drawArrays(gl.TRIANGLES,0,3)}
+function mip(tex){gl.bindTexture(gl.TEXTURE_2D,tex);gl.generateMipmap(gl.TEXTURE_2D)}
+function makeGrid(cols,rows){let pos=new Float32Array((cols+1)*(rows+1)*2),ind=new Uint32Array(cols*rows*6),j=0,k=0;for(let y=0;y<=rows;y++){for(let x=0;x<=cols;x++){pos[j++]=2*x/cols-1;pos[j++]=y/rows;if(y&&x){let a=y*(cols+1)+x,b=a-cols-1;ind[k++]=a;ind[k++]=b;ind[k++]=a-1;ind[k++]=b;ind[k++]=b-1;ind[k++]=a-1}}}
+let vao=gl.createVertexArray(),vb=gl.createBuffer(),ib=gl.createBuffer();gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,pos,gl.STATIC_DRAW);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.enableVertexAttribArray(0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,ind,gl.STATIC_DRAW);gl.bindVertexArray(null);return {vao,vb,ib,count:ind.length}}
+function allocate(){if(bands){for(let b of bands){[b.d,b.base.tex,...b.maps].forEach(t=>gl.deleteTexture(t));[b.base,...b.frames].forEach(t=>gl.deleteFramebuffer(t.f))}for(let a of fftPair){gl.deleteTexture(a.tex);gl.deleteFramebuffer(a.f)}gl.deleteVertexArray(gridMesh.vao);gl.deleteBuffer(gridMesh.vb);gl.deleteBuffer(gridMesh.ib)}
+N=+$('quality').value;fftPair=[0,1].map(()=>target(texture(N,gl.RGBA32F)));
+bands=[1024,104,11.5].map((L,i)=>{let cuts=[0,2*PI/22,2*PI/2.25,1e4],d=texture(N,gl.RGBA16F,gl.LINEAR),maps=[0,1].map(()=>texture(N,gl.RGBA16F,gl.LINEAR_MIPMAP_LINEAR));return {L,band:cuts.slice(i,i+2),d,base:target(texture(N,gl.RGBA32F)),maps,frames:maps.map(t=>target(d,t)),idx:0}});
+gridMesh=N===128?makeGrid(228,184):N===256?makeGrid(384,300):makeGrid(608,438);dirty=redraw=true;lastSky=-1}
+function updateOcean(dt){gl.viewport(0,0,N,N);gl.disable(gl.DEPTH_TEST);gl.bindVertexArray(null);for(let b of bands){let data={L:b.L,n:N,depth:s.depth};
+if(dirty){use(programs.init,{...data,band:b.band,wind:s.wind,wp:windPeak,alpha,swell:s.swell,sd:s.sd*rad,dir:s.dir*rad});draw(b.base)}
+use(programs.evolve,{...data,src:b.base.tex,t:T,chop:s.chop});draw(fftPair[0]);let j=0;
+for(let axis=0;axis<2;axis++)for(let m=2;m<=N;m*=2){use(programs.fft,{src:fftPair[j].tex,n:N,m,axis});j^=1;draw(fftPair[j])}
+use(programs.normal,{...data,src:fftPair[j].tex,prev:b.maps[b.idx],dt:dirty?100:dt,wind:s.wind});b.idx^=1;draw(b.frames[b.idx]);mip(b.maps[b.idx])}dirty=false}
+function lights(){let h=(s.hour-12)*PI/12,e=.86*Math.cos(h),a=-.25+.23*Math.cos(h),sun=[Math.sin(a)*Math.sqrt(1-e*e),e,Math.cos(a)*Math.sqrt(1-e*e)],moon=[.218, .188,.9577];let day=clamp((e+.15)/.2,0,1);day*=day*(3-2*day);let mass=1/(Math.max(.01,e)+.036);let beam=[.042,.092,.185].map(k=>Math.exp(-k*mass)*1.65*clamp((e+.02)*42,0,1));return {sun,moon,beam,day,t:T,dir:s.dir*rad,cloud:s.cloud*.01,noiseTex:texNoise,wind:s.wind}}
+function render(dt){const dpr=Math.min(devicePixelRatio||1,N===512?1.8:N===256?1.5:1);let w=Math.max(1,Math.floor(innerWidth*dpr)),h=Math.max(1,Math.floor(innerHeight*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;redraw=true}
+if(dirty||dt>0)updateOcean(dt);gl.disable(gl.DEPTH_TEST);gl.bindVertexArray(null);let light=lights();
+if(skyDirty||T-lastSky>.22||lastSky<0){gl.viewport(0,0,1280,320);use(programs.atm,light);draw(envMap);mip(envMap.tex);lastSky=T;skyDirty=false}
+let a=cam.yaw,c=Math.cos(a),q=Math.sin(a),d=Math.cos(cam.pitch),e=Math.sin(cam.pitch),z=Math.tan(s.fov*rad*.5);
+let values={...light,forward:[q*d,-e,c*d],right:[c,0,-q],up:[q*e,d,c*e],eye:[cam.x,cam.y,cam.z],lens:[z*w/h,z],env:envMap.tex,n:N,H:hs,foam:s.foam,showBuoy:+$('buoy').checked,depth:s.depth};bands.forEach((b,i)=>{values['d'+i]=b.d;values['m'+i]=b.maps[b.idx]});
+gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);gl.clear(gl.DEPTH_BUFFER_BIT);use(programs.sky,values);draw(null);gl.enable(gl.DEPTH_TEST);use(programs.ocean,values);gl.bindVertexArray(gridMesh.vao);gl.drawElements(gl.TRIANGLES,gridMesh.count,gl.UNSIGNED_INT,0);gl.bindVertexArray(null);
+if($('buoy').checked){use(programs.buoy,values);gl.bindVertexArray(buoyMesh.vao);gl.drawArrays(gl.TRIANGLES,0,buoyMesh.count);gl.bindVertexArray(null)}
+if(save){save=false;canvas.toBlob(blob=>{if(!blob)return;let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Pelagos-'+timeStr().replace(':','-')+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)})}redraw=false}
+function frame(now){if(lost)return;let dt=prevFrame?Math.min(.125,(now-prevFrame)/1000):0;prevFrame=now;move(dt);let delta=paused?0:Math.max(0,dt*scale);T+=delta;
+if(delta||dirty||redraw||save){render(delta);count++}
+if(now-lastFPS>900){if(!paused)$('fps').textContent=fmt(count*1000/(now-lastFPS),now-lastFPS>count*500?1:0)+' FPS';lastFPS=now;count=0}
+if(gain&&audio.state==='running'){let level=.55+.25*Math.sin(T*.87)+.12*Math.sin(T*2.63);gain.gain.setTargetAtTime(paused?0:level*(.13+s.wind*.013),audio.currentTime,.11);filter.frequency.setTargetAtTime(260+s.wind*46+900*level,audio.currentTime,.16)}
+raf=requestAnimationFrame(frame)}
+function start(){try{gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:true,powerPreference:'high-performance'});if(!gl||!gl.getExtension('EXT_color_buffer_float'))throw Error('WebGL 2 ve kayan noktalı renk tamponu (EXT_color_buffer_float) gerekiyor. Güncel bir tarayıcıda donanım hızlandırmayı açın.');
+programs={init:program(quad,initFS),evolve:program(quad,evolveFS),fft:program(quad,fftFS),normal:program(quad,normalFS),atm:program(quad,atmosphereFS),sky:program(quad,skyFS),ocean:program(seaVS,seaFS),buoy:program(buoyVS,buoyFS)};buoyMesh=buoyGeometry();
+let noise=new Uint8Array(256*256);let r=78911;for(let i=0;i<noise.length;i++){r=Math.imul(1664525,r)+1013904223|0;noise[i]=r>>>24}texNoise=texture(256,gl.R8,gl.LINEAR_MIPMAP_LINEAR);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,256,256,gl.RED,gl.UNSIGNED_BYTE,noise);mip(texNoise);
+envMap=target(texture(1280,gl.RGBA16F,gl.LINEAR_MIPMAP_LINEAR,320));bands=null;allocate();$('err').hidden=true;lost=false;prevFrame=0;lastFPS=performance.now();raf=requestAnimationFrame(frame)}catch(e){fail('Okyanus başlatılamadı. '+e.message)}}
+$('quality').onchange=()=>{if(!lost&&bands)allocate()};$('snapshot').onclick=()=>save=true;window.addEventListener('resize',()=>redraw=true);canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;cancelAnimationFrame(raf);fail('Grafik bağlantısı kesildi. Yeniden bağlanılıyor…')});canvas.addEventListener('webglcontextrestored',start);start();
+</script></body></html>
